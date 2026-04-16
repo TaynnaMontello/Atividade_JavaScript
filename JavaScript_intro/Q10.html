@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Questão 10</title>
+</head>
+<body>
+
+<script>
+let pessoa = {};
+
+while (true) {
+    try {
+        let nome = prompt("Qual o seu nome?");
+        if (nome.trim() === "") throw "Nome inválido";
+
+        pessoa.nome = nome;
+        break;
+    } catch (erro) {
+        console.log("Erro:", erro);
+    }
+}
+
+while (true) {
+    try {
+        let idade = Number(prompt("Qual a sua idade?"));
+        if (idade < 0 || idade % 1 !== 0) throw "Idade inválida";
+
+        pessoa.idade = idade;
+        break;
+    } catch (erro) {
+        console.log("Erro:", erro);
+    }
+}
+
+while (true) {
+    try {
+        let valor = prompt("Já foi à Disney? (true/false)");
+
+        if (valor === "true") valor = true;
+        else if (valor === "false") valor = false;
+        else throw "Valor inválido";
+
+        pessoa.foiADisney = valor;
+        break;
+    } catch (erro) {
+        console.log("Erro:", erro);
+    }
+}
+
+console.log(pessoa);
+</script>
+
+</body>
+</html>
